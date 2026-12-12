@@ -22,3 +22,6 @@ rad.json
 TestResults.xml
 # node modules
 node_modules
+
+# Local environment files
+database/.env

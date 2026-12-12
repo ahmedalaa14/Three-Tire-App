@@ -15,20 +15,24 @@ Before you begin, ensure that you have the following installed:
 
 - **backend**: Node.js application serving as the backend.
 - **frontend**: React.js application for the frontend.
-- **mysql**: Dockerfile and configurations for the MySQL database.
+- **database**: Dockerfile and environment configuration for MySQL.
 
 ## Deployment Steps
 
 1. **MySQL Database:**
 
-   - Navigate to the `mysql` directory.
+   - Navigate to the `database` directory.
+   - Create a local environment file from the template and update its passwords:
+     ```bash
+     cp .env.example .env
+     ```
    - Build the MySQL Docker image:
      ```bash
      docker build -t mysql-image .
      ```
    - Run the MySQL container:
      ```bash
-     docker run --name mysql-container --network=three-tier-network -p 3306:3306 -v mysql-data:/var/lib/mysql -d mysql-image
+     docker run --env-file .env --name mysql-container --network=three-tier-network -p 3306:3306 -v mysql-data:/var/lib/mysql -d mysql-image
      ```
    - Access the MySQL container:
      ```bash
@@ -40,6 +44,7 @@ Before you begin, ensure that you have the following installed:
      CREATE TABLE student (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(40), roll_number INT, class VARCHAR(16));
      CREATE TABLE teacher (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(40), subject VARCHAR(40), class VARCHAR(16));
      ```
+   - The database name and user are set in the Dockerfile. Passwords are supplied at container runtime using `MYSQL_PASSWORD` and `MYSQL_ROOT_PASSWORD` from `database/.env`. Keep this local file private; do not commit it.
 
 2. **Backend Application:**
 
