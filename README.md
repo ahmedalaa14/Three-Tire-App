@@ -55,7 +55,7 @@ Before you begin, ensure that you have the following installed:
      ```
    - Run the backend container:
      ```bash
-     docker run -d -p 3500:3500 --name backend-container --network=three-tier-network backend
+     docker run -d --env-file .env -p 3500:3500 --name backend-container --network=three-tier-network backend
      ```
 
 3. **Frontend Application:**
